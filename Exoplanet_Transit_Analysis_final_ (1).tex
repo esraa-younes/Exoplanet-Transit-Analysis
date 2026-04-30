@@ -1,0 +1,1530 @@
+\documentclass[11pt]{article}
+
+    \usepackage[breakable]{tcolorbox}
+    \usepackage{parskip} % Stop auto-indenting (to mimic markdown behaviour)
+    
+    \usepackage{iftex}
+    \ifPDFTeX
+    	\usepackage[T1]{fontenc}
+    	\usepackage{mathpazo}
+    \else
+    	\usepackage{fontspec}
+    \fi
+
+    % Basic figure setup, for now with no caption control since it's done
+    % automatically by Pandoc (which extracts ![](path) syntax from Markdown).
+    \usepackage{graphicx}
+    % Maintain compatibility with old templates. Remove in nbconvert 6.0
+    \let\Oldincludegraphics\includegraphics
+    % Ensure that by default, figures have no caption (until we provide a
+    % proper Figure object with a Caption API and a way to capture that
+    % in the conversion process - todo).
+    \usepackage{caption}
+    \DeclareCaptionFormat{nocaption}{}
+    \captionsetup{format=nocaption,aboveskip=0pt,belowskip=0pt}
+
+    \usepackage{float}
+    \floatplacement{figure}{H} % forces figures to be placed at the correct location
+    \usepackage{xcolor} % Allow colors to be defined
+    \usepackage{enumerate} % Needed for markdown enumerations to work
+    \usepackage{geometry} % Used to adjust the document margins
+    \usepackage{amsmath} % Equations
+    \usepackage{amssymb} % Equations
+    \usepackage{textcomp} % defines textquotesingle
+    % Hack from http://tex.stackexchange.com/a/47451/13684:
+    \AtBeginDocument{%
+        \def\PYZsq{\textquotesingle}% Upright quotes in Pygmentized code
+    }
+    \usepackage{upquote} % Upright quotes for verbatim code
+    \usepackage{eurosym} % defines \euro
+    \usepackage[mathletters]{ucs} % Extended unicode (utf-8) support
+    \usepackage{fancyvrb} % verbatim replacement that allows latex
+    \usepackage{grffile} % extends the file name processing of package graphics 
+                         % to support a larger range
+    \makeatletter % fix for old versions of grffile with XeLaTeX
+    \@ifpackagelater{grffile}{2019/11/01}
+    {
+      % Do nothing on new versions
+    }
+    {
+      \def\Gread@@xetex#1{%
+        \IfFileExists{"\Gin@base".bb}%
+        {\Gread@eps{\Gin@base.bb}}%
+        {\Gread@@xetex@aux#1}%
+      }
+    }
+    \makeatother
+    \usepackage[Export]{adjustbox} % Used to constrain images to a maximum size
+    \adjustboxset{max size={0.9\linewidth}{0.9\paperheight}}
+
+    % The hyperref package gives us a pdf with properly built
+    % internal navigation ('pdf bookmarks' for the table of contents,
+    % internal cross-reference links, web links for URLs, etc.)
+    \usepackage{hyperref}
+    % The default LaTeX title has an obnoxious amount of whitespace. By default,
+    % titling removes some of it. It also provides customization options.
+    \usepackage{titling}
+    \usepackage{longtable} % longtable support required by pandoc >1.10
+    \usepackage{booktabs}  % table support for pandoc > 1.12.2
+    \usepackage[inline]{enumitem} % IRkernel/repr support (it uses the enumerate* environment)
+    \usepackage[normalem]{ulem} % ulem is needed to support strikethroughs (\sout)
+                                % normalem makes italics be italics, not underlines
+    \usepackage{mathrsfs}
+    
+
+    
+    % Colors for the hyperref package
+    \definecolor{urlcolor}{rgb}{0,.145,.698}
+    \definecolor{linkcolor}{rgb}{.71,0.21,0.01}
+    \definecolor{citecolor}{rgb}{.12,.54,.11}
+
+    % ANSI colors
+    \definecolor{ansi-black}{HTML}{3E424D}
+    \definecolor{ansi-black-intense}{HTML}{282C36}
+    \definecolor{ansi-red}{HTML}{E75C58}
+    \definecolor{ansi-red-intense}{HTML}{B22B31}
+    \definecolor{ansi-green}{HTML}{00A250}
+    \definecolor{ansi-green-intense}{HTML}{007427}
+    \definecolor{ansi-yellow}{HTML}{DDB62B}
+    \definecolor{ansi-yellow-intense}{HTML}{B27D12}
+    \definecolor{ansi-blue}{HTML}{208FFB}
+    \definecolor{ansi-blue-intense}{HTML}{0065CA}
+    \definecolor{ansi-magenta}{HTML}{D160C4}
+    \definecolor{ansi-magenta-intense}{HTML}{A03196}
+    \definecolor{ansi-cyan}{HTML}{60C6C8}
+    \definecolor{ansi-cyan-intense}{HTML}{258F8F}
+    \definecolor{ansi-white}{HTML}{C5C1B4}
+    \definecolor{ansi-white-intense}{HTML}{A1A6B2}
+    \definecolor{ansi-default-inverse-fg}{HTML}{FFFFFF}
+    \definecolor{ansi-default-inverse-bg}{HTML}{000000}
+
+    % common color for the border for error outputs.
+    \definecolor{outerrorbackground}{HTML}{FFDFDF}
+
+    % commands and environments needed by pandoc snippets
+    % extracted from the output of `pandoc -s`
+    \providecommand{\tightlist}{%
+      \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+    \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+    % Add ',fontsize=\small' for more characters per line
+    \newenvironment{Shaded}{}{}
+    \newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{{#1}}}
+    \newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{{#1}}}
+    \newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{{#1}}}}
+    \newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{{#1}}}
+    \newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{{#1}}}
+    \newcommand{\RegionMarkerTok}[1]{{#1}}
+    \newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{{#1}}}}
+    \newcommand{\NormalTok}[1]{{#1}}
+    
+    % Additional commands for more recent versions of Pandoc
+    \newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{{#1}}}
+    \newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{{#1}}}
+    \newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{{#1}}}
+    \newcommand{\ImportTok}[1]{{#1}}
+    \newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{{#1}}}}
+    \newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{{#1}}}
+    \newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{{#1}}}}
+    \newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{{#1}}}
+    \newcommand{\BuiltInTok}[1]{{#1}}
+    \newcommand{\ExtensionTok}[1]{{#1}}
+    \newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{{#1}}}
+    \newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{{#1}}}
+    \newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    \newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{{#1}}}}}
+    
+    
+    % Define a nice break command that doesn't care if a line doesn't already
+    % exist.
+    \def\br{\hspace*{\fill} \\* }
+    % Math Jax compatibility definitions
+    \def\gt{>}
+    \def\lt{<}
+    \let\Oldtex\TeX
+    \let\Oldlatex\LaTeX
+    \renewcommand{\TeX}{\textrm{\Oldtex}}
+    \renewcommand{\LaTeX}{\textrm{\Oldlatex}}
+    % Document parameters
+    % Document title
+    \title{Exoplanet\_Transit\_Analysis\_final\_ (1)}
+    
+    
+    
+    
+    
+% Pygments definitions
+\makeatletter
+\def\PY@reset{\let\PY@it=\relax \let\PY@bf=\relax%
+    \let\PY@ul=\relax \let\PY@tc=\relax%
+    \let\PY@bc=\relax \let\PY@ff=\relax}
+\def\PY@tok#1{\csname PY@tok@#1\endcsname}
+\def\PY@toks#1+{\ifx\relax#1\empty\else%
+    \PY@tok{#1}\expandafter\PY@toks\fi}
+\def\PY@do#1{\PY@bc{\PY@tc{\PY@ul{%
+    \PY@it{\PY@bf{\PY@ff{#1}}}}}}}
+\def\PY#1#2{\PY@reset\PY@toks#1+\relax+\PY@do{#2}}
+
+\@namedef{PY@tok@w}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.73,0.73}{##1}}}
+\@namedef{PY@tok@c}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cp}{\def\PY@tc##1{\textcolor[rgb]{0.74,0.48,0.00}{##1}}}
+\@namedef{PY@tok@k}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kt}{\def\PY@tc##1{\textcolor[rgb]{0.69,0.00,0.25}{##1}}}
+\@namedef{PY@tok@o}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ow}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@nb}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nf}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@nn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@ne}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.82,0.25,0.23}{##1}}}
+\@namedef{PY@tok@nv}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@no}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.00,0.00}{##1}}}
+\@namedef{PY@tok@nl}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.63,0.00}{##1}}}
+\@namedef{PY@tok@ni}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.60,0.60,0.60}{##1}}}
+\@namedef{PY@tok@na}{\def\PY@tc##1{\textcolor[rgb]{0.49,0.56,0.16}{##1}}}
+\@namedef{PY@tok@nt}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@nd}{\def\PY@tc##1{\textcolor[rgb]{0.67,0.13,1.00}{##1}}}
+\@namedef{PY@tok@s}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sd}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@si}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.53}{##1}}}
+\@namedef{PY@tok@se}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.13}{##1}}}
+\@namedef{PY@tok@sr}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.40,0.53}{##1}}}
+\@namedef{PY@tok@ss}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sx}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@m}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@gh}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gu}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.50,0.00,0.50}{##1}}}
+\@namedef{PY@tok@gd}{\def\PY@tc##1{\textcolor[rgb]{0.63,0.00,0.00}{##1}}}
+\@namedef{PY@tok@gi}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.63,0.00}{##1}}}
+\@namedef{PY@tok@gr}{\def\PY@tc##1{\textcolor[rgb]{1.00,0.00,0.00}{##1}}}
+\@namedef{PY@tok@ge}{\let\PY@it=\textit}
+\@namedef{PY@tok@gs}{\let\PY@bf=\textbf}
+\@namedef{PY@tok@gp}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,0.50}{##1}}}
+\@namedef{PY@tok@go}{\def\PY@tc##1{\textcolor[rgb]{0.53,0.53,0.53}{##1}}}
+\@namedef{PY@tok@gt}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.27,0.87}{##1}}}
+\@namedef{PY@tok@err}{\def\PY@bc##1{{\setlength{\fboxsep}{\string -\fboxrule}\fcolorbox[rgb]{1.00,0.00,0.00}{1,1,1}{\strut ##1}}}}
+\@namedef{PY@tok@kc}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kd}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kn}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@kr}{\let\PY@bf=\textbf\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@bp}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.50,0.00}{##1}}}
+\@namedef{PY@tok@fm}{\def\PY@tc##1{\textcolor[rgb]{0.00,0.00,1.00}{##1}}}
+\@namedef{PY@tok@vc}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vg}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vi}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@vm}{\def\PY@tc##1{\textcolor[rgb]{0.10,0.09,0.49}{##1}}}
+\@namedef{PY@tok@sa}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sb}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sc}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@dl}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s2}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@sh}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@s1}{\def\PY@tc##1{\textcolor[rgb]{0.73,0.13,0.13}{##1}}}
+\@namedef{PY@tok@mb}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mf}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mh}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mi}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@il}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@mo}{\def\PY@tc##1{\textcolor[rgb]{0.40,0.40,0.40}{##1}}}
+\@namedef{PY@tok@ch}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cm}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cpf}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@c1}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+\@namedef{PY@tok@cs}{\let\PY@it=\textit\def\PY@tc##1{\textcolor[rgb]{0.25,0.50,0.50}{##1}}}
+
+\def\PYZbs{\char`\\}
+\def\PYZus{\char`\_}
+\def\PYZob{\char`\{}
+\def\PYZcb{\char`\}}
+\def\PYZca{\char`\^}
+\def\PYZam{\char`\&}
+\def\PYZlt{\char`\<}
+\def\PYZgt{\char`\>}
+\def\PYZsh{\char`\#}
+\def\PYZpc{\char`\%}
+\def\PYZdl{\char`\$}
+\def\PYZhy{\char`\-}
+\def\PYZsq{\char`\'}
+\def\PYZdq{\char`\"}
+\def\PYZti{\char`\~}
+% for compatibility with earlier versions
+\def\PYZat{@}
+\def\PYZlb{[}
+\def\PYZrb{]}
+\makeatother
+
+
+    % For linebreaks inside Verbatim environment from package fancyvrb. 
+    \makeatletter
+        \newbox\Wrappedcontinuationbox 
+        \newbox\Wrappedvisiblespacebox 
+        \newcommand*\Wrappedvisiblespace {\textcolor{red}{\textvisiblespace}} 
+        \newcommand*\Wrappedcontinuationsymbol {\textcolor{red}{\llap{\tiny$\m@th\hookrightarrow$}}} 
+        \newcommand*\Wrappedcontinuationindent {3ex } 
+        \newcommand*\Wrappedafterbreak {\kern\Wrappedcontinuationindent\copy\Wrappedcontinuationbox} 
+        % Take advantage of the already applied Pygments mark-up to insert 
+        % potential linebreaks for TeX processing. 
+        %        {, <, #, %, $, ' and ": go to next line. 
+        %        _, }, ^, &, >, - and ~: stay at end of broken line. 
+        % Use of \textquotesingle for straight quote. 
+        \newcommand*\Wrappedbreaksatspecials {% 
+            \def\PYGZus{\discretionary{\char`\_}{\Wrappedafterbreak}{\char`\_}}% 
+            \def\PYGZob{\discretionary{}{\Wrappedafterbreak\char`\{}{\char`\{}}% 
+            \def\PYGZcb{\discretionary{\char`\}}{\Wrappedafterbreak}{\char`\}}}% 
+            \def\PYGZca{\discretionary{\char`\^}{\Wrappedafterbreak}{\char`\^}}% 
+            \def\PYGZam{\discretionary{\char`\&}{\Wrappedafterbreak}{\char`\&}}% 
+            \def\PYGZlt{\discretionary{}{\Wrappedafterbreak\char`\<}{\char`\<}}% 
+            \def\PYGZgt{\discretionary{\char`\>}{\Wrappedafterbreak}{\char`\>}}% 
+            \def\PYGZsh{\discretionary{}{\Wrappedafterbreak\char`\#}{\char`\#}}% 
+            \def\PYGZpc{\discretionary{}{\Wrappedafterbreak\char`\%}{\char`\%}}% 
+            \def\PYGZdl{\discretionary{}{\Wrappedafterbreak\char`\$}{\char`\$}}% 
+            \def\PYGZhy{\discretionary{\char`\-}{\Wrappedafterbreak}{\char`\-}}% 
+            \def\PYGZsq{\discretionary{}{\Wrappedafterbreak\textquotesingle}{\textquotesingle}}% 
+            \def\PYGZdq{\discretionary{}{\Wrappedafterbreak\char`\"}{\char`\"}}% 
+            \def\PYGZti{\discretionary{\char`\~}{\Wrappedafterbreak}{\char`\~}}% 
+        } 
+        % Some characters . , ; ? ! / are not pygmentized. 
+        % This macro makes them "active" and they will insert potential linebreaks 
+        \newcommand*\Wrappedbreaksatpunct {% 
+            \lccode`\~`\.\lowercase{\def~}{\discretionary{\hbox{\char`\.}}{\Wrappedafterbreak}{\hbox{\char`\.}}}% 
+            \lccode`\~`\,\lowercase{\def~}{\discretionary{\hbox{\char`\,}}{\Wrappedafterbreak}{\hbox{\char`\,}}}% 
+            \lccode`\~`\;\lowercase{\def~}{\discretionary{\hbox{\char`\;}}{\Wrappedafterbreak}{\hbox{\char`\;}}}% 
+            \lccode`\~`\:\lowercase{\def~}{\discretionary{\hbox{\char`\:}}{\Wrappedafterbreak}{\hbox{\char`\:}}}% 
+            \lccode`\~`\?\lowercase{\def~}{\discretionary{\hbox{\char`\?}}{\Wrappedafterbreak}{\hbox{\char`\?}}}% 
+            \lccode`\~`\!\lowercase{\def~}{\discretionary{\hbox{\char`\!}}{\Wrappedafterbreak}{\hbox{\char`\!}}}% 
+            \lccode`\~`\/\lowercase{\def~}{\discretionary{\hbox{\char`\/}}{\Wrappedafterbreak}{\hbox{\char`\/}}}% 
+            \catcode`\.\active
+            \catcode`\,\active 
+            \catcode`\;\active
+            \catcode`\:\active
+            \catcode`\?\active
+            \catcode`\!\active
+            \catcode`\/\active 
+            \lccode`\~`\~ 	
+        }
+    \makeatother
+
+    \let\OriginalVerbatim=\Verbatim
+    \makeatletter
+    \renewcommand{\Verbatim}[1][1]{%
+        %\parskip\z@skip
+        \sbox\Wrappedcontinuationbox {\Wrappedcontinuationsymbol}%
+        \sbox\Wrappedvisiblespacebox {\FV@SetupFont\Wrappedvisiblespace}%
+        \def\FancyVerbFormatLine ##1{\hsize\linewidth
+            \vtop{\raggedright\hyphenpenalty\z@\exhyphenpenalty\z@
+                \doublehyphendemerits\z@\finalhyphendemerits\z@
+                \strut ##1\strut}%
+        }%
+        % If the linebreak is at a space, the latter will be displayed as visible
+        % space at end of first line, and a continuation symbol starts next line.
+        % Stretch/shrink are however usually zero for typewriter font.
+        \def\FV@Space {%
+            \nobreak\hskip\z@ plus\fontdimen3\font minus\fontdimen4\font
+            \discretionary{\copy\Wrappedvisiblespacebox}{\Wrappedafterbreak}
+            {\kern\fontdimen2\font}%
+        }%
+        
+        % Allow breaks at special characters using \PYG... macros.
+        \Wrappedbreaksatspecials
+        % Breaks at punctuation characters . , ; ? ! and / need catcode=\active 	
+        \OriginalVerbatim[#1,codes*=\Wrappedbreaksatpunct]%
+    }
+    \makeatother
+
+    % Exact colors from NB
+    \definecolor{incolor}{HTML}{303F9F}
+    \definecolor{outcolor}{HTML}{D84315}
+    \definecolor{cellborder}{HTML}{CFCFCF}
+    \definecolor{cellbackground}{HTML}{F7F7F7}
+    
+    % prompt
+    \makeatletter
+    \newcommand{\boxspacing}{\kern\kvtcb@left@rule\kern\kvtcb@boxsep}
+    \makeatother
+    \newcommand{\prompt}[4]{
+        {\ttfamily\llap{{\color{#2}[#3]:\hspace{3pt}#4}}\vspace{-\baselineskip}}
+    }
+    
+
+    
+    % Prevent overflowing lines due to hard-to-break entities
+    \sloppy 
+    % Setup hyperref package
+    \hypersetup{
+      breaklinks=true,  % so long urls are correctly broken across lines
+      colorlinks=true,
+      urlcolor=urlcolor,
+      linkcolor=linkcolor,
+      citecolor=citecolor,
+      }
+    % Slightly bigger margins than the latex defaults
+    
+    \geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+    
+    
+
+\begin{document}
+    
+    \maketitle
+    
+    
+
+    
+    \hypertarget{exoplanet-transit-analysis-kelt-10b}{%
+\section{Exoplanet Transit Analysis:
+KELT-10b}\label{exoplanet-transit-analysis-kelt-10b}}
+
+Objective: Detect and characterize the transit of exoplanet KELT-10b
+using TESS light curve data.\\
+Methods: Data cleaning, folding, transit depth measurement, stellar
+parameter query, PyTransit modeling, and least‑squares fitting.\\
+Data source: TESS via lightkurve.
+
+    \hypertarget{setup-install-and-import-required-libraries}{%
+\subsection{1. Setup: Install and import required
+libraries}\label{setup-install-and-import-required-libraries}}
+
+We use lightkurve for light curve handling, pytransit for transit
+modeling, and astroquery to get stellar parameters.
+
+    \hypertarget{part-1-lightkurve}{%
+\subsubsection{part 1: lightkurve}\label{part-1-lightkurve}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{1}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!} pip install \PYZhy{}\PYZhy{}upgrade lightkurve astropy
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Requirement already satisfied: lightkurve in /usr/local/lib/python3.12/dist-
+packages (2.6.0)
+Requirement already satisfied: astropy in /usr/local/lib/python3.12/dist-
+packages (7.2.0)
+Requirement already satisfied: astroquery>=0.3.10 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (0.4.11)
+Requirement already satisfied: beautifulsoup4>=4.6.0 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (4.13.5)
+Requirement already satisfied: bokeh>=2.3.2 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (3.8.2)
+Requirement already satisfied: fbpca>=1.0 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (1.0)
+Requirement already satisfied: matplotlib>=3.1 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (3.10.0)
+Requirement already satisfied: memoization>=0.3.1 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (0.4.0)
+Requirement already satisfied: numpy>=1.26 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (2.0.2)
+Requirement already satisfied: pandas<3.0.0,>=1.3.6 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (2.2.2)
+Requirement already satisfied: patsy>=0.5.0 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (1.0.2)
+Requirement already satisfied: requests>=2.22.0 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (2.32.4)
+Requirement already satisfied: s3fs>=2024.6.1 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (2026.3.0)
+Requirement already satisfied: scikit-learn>=0.24.0 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (1.6.1)
+Requirement already satisfied: scipy>=1.7 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (1.16.3)
+Requirement already satisfied: tqdm>=4.25.0 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (4.67.3)
+Requirement already satisfied: uncertainties>=3.1.4 in
+/usr/local/lib/python3.12/dist-packages (from lightkurve) (3.2.3)
+Requirement already satisfied: urllib3>=1.23 in /usr/local/lib/python3.12/dist-
+packages (from lightkurve) (2.5.0)
+Requirement already satisfied: pyerfa>=2.0.1.1 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (2.0.1.5)
+Requirement already satisfied: astropy-iers-data>=0.2025.10.27.0.39.10 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (0.2026.4.6.0.54.57)
+Requirement already satisfied: PyYAML>=6.0.0 in /usr/local/lib/python3.12/dist-
+packages (from astropy) (6.0.3)
+Requirement already satisfied: packaging>=22.0.0 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (26.0)
+Requirement already satisfied: html5lib>=0.999 in
+/usr/local/lib/python3.12/dist-packages (from astroquery>=0.3.10->lightkurve)
+(1.1)
+Requirement already satisfied: keyring>=15.0 in /usr/local/lib/python3.12/dist-
+packages (from astroquery>=0.3.10->lightkurve) (25.7.0)
+Requirement already satisfied: pyvo>=1.5 in /usr/local/lib/python3.12/dist-
+packages (from astroquery>=0.3.10->lightkurve) (1.8.1)
+Requirement already satisfied: soupsieve>1.2 in /usr/local/lib/python3.12/dist-
+packages (from beautifulsoup4>=4.6.0->lightkurve) (2.8.3)
+Requirement already satisfied: typing-extensions>=4.0.0 in
+/usr/local/lib/python3.12/dist-packages (from beautifulsoup4>=4.6.0->lightkurve)
+(4.15.0)
+Requirement already satisfied: Jinja2>=2.9 in /usr/local/lib/python3.12/dist-
+packages (from bokeh>=2.3.2->lightkurve) (3.1.6)
+Requirement already satisfied: contourpy>=1.2 in /usr/local/lib/python3.12/dist-
+packages (from bokeh>=2.3.2->lightkurve) (1.3.3)
+Requirement already satisfied: narwhals>=1.13 in /usr/local/lib/python3.12/dist-
+packages (from bokeh>=2.3.2->lightkurve) (2.19.0)
+Requirement already satisfied: pillow>=7.1.0 in /usr/local/lib/python3.12/dist-
+packages (from bokeh>=2.3.2->lightkurve) (11.3.0)
+Requirement already satisfied: tornado>=6.2 in /usr/local/lib/python3.12/dist-
+packages (from bokeh>=2.3.2->lightkurve) (6.5.1)
+Requirement already satisfied: xyzservices>=2021.09.1 in
+/usr/local/lib/python3.12/dist-packages (from bokeh>=2.3.2->lightkurve)
+(2026.3.0)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.12/dist-
+packages (from matplotlib>=3.1->lightkurve) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib>=3.1->lightkurve)
+(4.62.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib>=3.1->lightkurve)
+(1.5.0)
+Requirement already satisfied: pyparsing>=2.3.1 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib>=3.1->lightkurve)
+(3.3.2)
+Requirement already satisfied: python-dateutil>=2.7 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib>=3.1->lightkurve)
+(2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-
+packages (from pandas<3.0.0,>=1.3.6->lightkurve) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-
+packages (from pandas<3.0.0,>=1.3.6->lightkurve) (2026.1)
+Requirement already satisfied: charset\_normalizer<4,>=2 in
+/usr/local/lib/python3.12/dist-packages (from requests>=2.22.0->lightkurve)
+(3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-
+packages (from requests>=2.22.0->lightkurve) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in
+/usr/local/lib/python3.12/dist-packages (from requests>=2.22.0->lightkurve)
+(2026.2.25)
+Requirement already satisfied: aiobotocore<4.0.0,>=2.19.0 in
+/usr/local/lib/python3.12/dist-packages (from s3fs>=2024.6.1->lightkurve)
+(3.5.0)
+Requirement already satisfied: fsspec==2026.3.0 in
+/usr/local/lib/python3.12/dist-packages (from s3fs>=2024.6.1->lightkurve)
+(2026.3.0)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0 in
+/usr/local/lib/python3.12/dist-packages (from s3fs>=2024.6.1->lightkurve)
+(3.13.5)
+Requirement already satisfied: joblib>=1.2.0 in /usr/local/lib/python3.12/dist-
+packages (from scikit-learn>=0.24.0->lightkurve) (1.5.3)
+Requirement already satisfied: threadpoolctl>=3.1.0 in
+/usr/local/lib/python3.12/dist-packages (from scikit-learn>=0.24.0->lightkurve)
+(3.6.0)
+Requirement already satisfied: aioitertools<1.0.0,>=0.5.1 in
+/usr/local/lib/python3.12/dist-packages (from
+aiobotocore<4.0.0,>=2.19.0->s3fs>=2024.6.1->lightkurve) (0.13.0)
+Requirement already satisfied: botocore<1.42.92,>=1.42.90 in
+/usr/local/lib/python3.12/dist-packages (from
+aiobotocore<4.0.0,>=2.19.0->s3fs>=2024.6.1->lightkurve) (1.42.91)
+Requirement already satisfied: jmespath<2.0.0,>=0.7.1 in
+/usr/local/lib/python3.12/dist-packages (from
+aiobotocore<4.0.0,>=2.19.0->s3fs>=2024.6.1->lightkurve) (1.1.0)
+Requirement already satisfied: multidict<7.0.0,>=6.0.0 in
+/usr/local/lib/python3.12/dist-packages (from
+aiobotocore<4.0.0,>=2.19.0->s3fs>=2024.6.1->lightkurve) (6.7.1)
+Requirement already satisfied: wrapt<3.0.0,>=1.10.10 in
+/usr/local/lib/python3.12/dist-packages (from
+aiobotocore<4.0.0,>=2.19.0->s3fs>=2024.6.1->lightkurve) (2.1.2)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in
+/usr/local/lib/python3.12/dist-packages (from
+aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in
+/usr/local/lib/python3.12/dist-packages (from
+aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-
+packages (from aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve)
+(26.1.0)
+Requirement already satisfied: frozenlist>=1.1.1 in
+/usr/local/lib/python3.12/dist-packages (from
+aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve) (1.8.0)
+Requirement already satisfied: propcache>=0.2.0 in
+/usr/local/lib/python3.12/dist-packages (from
+aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in
+/usr/local/lib/python3.12/dist-packages (from
+aiohttp!=4.0.0a0,!=4.0.0a1,>=3.9.0->s3fs>=2024.6.1->lightkurve) (1.23.0)
+Requirement already satisfied: six>=1.9 in /usr/local/lib/python3.12/dist-
+packages (from html5lib>=0.999->astroquery>=0.3.10->lightkurve) (1.17.0)
+Requirement already satisfied: webencodings in /usr/local/lib/python3.12/dist-
+packages (from html5lib>=0.999->astroquery>=0.3.10->lightkurve) (0.5.1)
+Requirement already satisfied: MarkupSafe>=2.0 in
+/usr/local/lib/python3.12/dist-packages (from
+Jinja2>=2.9->bokeh>=2.3.2->lightkurve) (3.0.3)
+Requirement already satisfied: SecretStorage>=3.2 in
+/usr/local/lib/python3.12/dist-packages (from
+keyring>=15.0->astroquery>=0.3.10->lightkurve) (3.5.0)
+Requirement already satisfied: jeepney>=0.4.2 in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery>=0.3.10->lightkurve) (0.9.0)
+Requirement already satisfied: jaraco.classes in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery>=0.3.10->lightkurve) (3.4.0)
+Requirement already satisfied: jaraco.functools in
+/usr/local/lib/python3.12/dist-packages (from
+keyring>=15.0->astroquery>=0.3.10->lightkurve) (4.4.0)
+Requirement already satisfied: jaraco.context in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery>=0.3.10->lightkurve) (6.1.2)
+Requirement already satisfied: cryptography>=2.0 in
+/usr/local/lib/python3.12/dist-packages (from
+SecretStorage>=3.2->keyring>=15.0->astroquery>=0.3.10->lightkurve) (43.0.3)
+Requirement already satisfied: more-itertools in /usr/local/lib/python3.12/dist-
+packages (from jaraco.classes->keyring>=15.0->astroquery>=0.3.10->lightkurve)
+(10.8.0)
+Requirement already satisfied: cffi>=1.12 in /usr/local/lib/python3.12/dist-
+packages (from cryptography>=2.0->SecretStorage>=3.2->keyring>=15.0->astroquery>
+=0.3.10->lightkurve) (2.0.0)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.12/dist-
+packages (from cffi>=1.12->cryptography>=2.0->SecretStorage>=3.2->keyring>=15.0-
+>astroquery>=0.3.10->lightkurve) (3.0)
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{2}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+\PY{k+kn}{import} \PY{n+nn}{astropy}
+\PY{k+kn}{import} \PY{n+nn}{pandas} \PY{k}{as} \PY{n+nn}{pd}
+\PY{k+kn}{import} \PY{n+nn}{scipy}
+\PY{k+kn}{import} \PY{n+nn}{lightkurve} \PY{k}{as} \PY{n+nn}{lk}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/usr/local/lib/python3.12/dist-packages/lightkurve/prf/\_\_init\_\_.py:7:
+UserWarning: Warning: the tpfmodel submodule is not available without oktopus
+installed, which requires a current version of autograd. See \#1452 for details.
+  warnings.warn(
+    \end{Verbatim}
+
+    \hypertarget{download-tess-light-curve-for-kelt-10b}{%
+\subsection{2. Download TESS light curve for
+KELT-10b}\label{download-tess-light-curve-for-kelt-10b}}
+
+Search the MAST archive for TESS data of the target. We use SPOC
+pipeline data with PDCSAP flux (systematics corrected).
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{search\PYZus{}result} \PY{o}{=} \PY{n}{lk}\PY{o}{.}\PY{n}{search\PYZus{}lightcurve}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KELT\PYZhy{}10b}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{mission}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{TESS}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{author}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{SPOC}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n}{search\PYZus{}result}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{3}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+SearchResult containing 3 data products.
+
+ \#     mission     year author exptime target\_name distance
+                                  s                 arcsec
+--- -------------- ---- ------ ------- ----------- --------
+  0 TESS Sector 67 2023   SPOC      20   269217040      0.0
+  1 TESS Sector 67 2023   SPOC     120   269217040      0.0
+  2 TESS Sector 94 2025   SPOC     120   269217040      0.0
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{download-and-normalize-the-light-curve}{%
+\subsection{3. Download and normalize the light
+curve}\label{download-and-normalize-the-light-curve}}
+
+We download all available sectors, apply the hardest quality mask, and
+normalize the flux to median = 1.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{4}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{lc}\PY{o}{=}\PY{n}{search\PYZus{}result}\PY{o}{.}\PY{n}{download}\PY{p}{(}\PY{n}{quality\PYZus{}bitmask}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{hardest}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{flux\PYZus{}column}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{pdcsap\PYZus{}flux}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{lc}\PY{o}{=}\PY{n}{lc}\PY{o}{.}\PY{n}{normalize}\PY{p}{(}\PY{p}{)}
+\PY{n}{lc}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/usr/local/lib/python3.12/dist-packages/lightkurve/search.py:421:
+LightkurveWarning: Warning: 3 files available to download. Only the first file
+has been downloaded. Please use `download\_all()` or specify additional criteria
+(e.g. quarter, campaign, or sector) to limit your search.
+  warnings.warn(
+Warning: 29\% (34573/117225) of the cadences will be ignored due to the quality
+mask (quality\_bitmask=65535).
+WARNING:lightkurve.utils:Warning: 29\% (34573/117225) of the cadences will be
+ignored due to the quality mask (quality\_bitmask=65535).
+    \end{Verbatim}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{4}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+<TessLightCurve length=82652 LABEL="TIC 269217040" SECTOR=67 AUTHOR=SPOC
+FLUX\_ORIGIN=pdcsap\_flux>
+       time             flux      {\ldots}   pos\_corr1      pos\_corr2
+                                  {\ldots}      pix            pix
+       Time           float32     {\ldots}    float32        float32
+------------------ -------------- {\ldots} -------------- --------------
+ 3126.646923163122  1.0001371e+00 {\ldots}  3.1820573e-02 -5.6613673e-02
+3126.6471546463595  9.9884558e-01 {\ldots} -1.1395544e-04 -4.9862172e-02
+3126.6473861295967  9.9943382e-01 {\ldots}  2.3591414e-02 -8.8693142e-02
+3126.6476176132996  9.9972618e-01 {\ldots}  2.0489646e-02 -6.9218032e-02
+ 3126.647849096538  1.0003973e+00 {\ldots}  1.3219351e-02 -6.1304405e-02
+3126.6480805797755  9.9925709e-01 {\ldots}  3.1038882e-02 -6.0088474e-02
+ 3126.648312063479  9.9886769e-01 {\ldots}  1.4609769e-02 -6.1953966e-02
+ 3126.648543546716  9.9641085e-01 {\ldots}  2.2828316e-02 -8.4973022e-02
+3126.6487750299534  9.9694252e-01 {\ldots}  2.1541985e-02 -6.9688514e-02
+               {\ldots}            {\ldots} {\ldots}            {\ldots}            {\ldots}
+3150.7567312927645  1.0030760e+00 {\ldots} -8.0654591e-02  4.1927423e-02
+3150.7569627666894  9.9294615e-01 {\ldots} -1.0767889e-01  2.2371450e-02
+ 3150.757194240148  9.9329835e-01 {\ldots} -9.2152864e-02  3.5632938e-02
+ 3150.757425714072  1.0030296e+00 {\ldots} -1.0265148e-01  2.1073621e-02
+ 3150.757657187996  9.9917471e-01 {\ldots} -9.1985449e-02  5.3579170e-02
+ 3150.757888661454  9.9676383e-01 {\ldots} -7.9194792e-02  4.5069505e-02
+3150.7581201353782  9.9950659e-01 {\ldots} -7.6805308e-02  2.1510128e-02
+ 3150.758351609303  9.9826223e-01 {\ldots} -1.1120875e-01  4.1779902e-02
+3150.7585830827625  9.9525672e-01 {\ldots} -1.1693066e-01  6.8974547e-02
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{5}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{lc}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{)}\PY{p}{;}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_9_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{clean-the-light-curve}{%
+\subsection{4. Clean the light curve}\label{clean-the-light-curve}}
+
+Remove NaNs, outliers beyond 5 sigma, and apply a flattening filter to
+remove long‑term trends.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{6}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{lc\PYZus{}clean} \PY{o}{=} \PY{n}{lc}\PY{o}{.}\PY{n}{remove\PYZus{}nans}\PY{p}{(}\PY{p}{)}\PY{o}{.}\PY{n}{remove\PYZus{}outliers}\PY{p}{(}\PY{n}{sigma}\PY{o}{=}\PY{l+m+mi}{5}\PY{p}{)}\PY{o}{.}\PY{n}{flatten}\PY{p}{(}\PY{n}{window\PYZus{}length}\PY{o}{=}\PY{l+m+mi}{401}\PY{p}{)}
+\PY{n}{lc\PYZus{}clean}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{)}\PY{p}{;}
+\PY{n}{lc\PYZus{}norm} \PY{o}{=} \PY{n}{lc\PYZus{}clean}\PY{o}{.}\PY{n}{normalize}\PY{p}{(}\PY{p}{)}
+\PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{)}\PY{p}{;}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_11_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_11_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{fold-the-light-curve-at-the-orbital-period}{%
+\subsection{5. Fold the light curve at the orbital
+period}\label{fold-the-light-curve-at-the-orbital-period}}
+
+We use the known orbital period of KELT‑10b to fold the data. This
+stacks all transits on top of each other to reveal the transit shape
+clearly.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{7}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{periodogram} \PY{o}{=} \PY{n}{lc}\PY{o}{.}\PY{n}{to\PYZus{}periodogram}\PY{p}{(}\PY{n}{method}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{bls}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+\PY{n}{period} \PY{o}{=} \PY{n}{periodogram}\PY{o}{.}\PY{n}{period\PYZus{}at\PYZus{}max\PYZus{}power}\PY{o}{.}\PY{n}{value}
+\PY{n}{t0} \PY{o}{=} \PY{n}{periodogram}\PY{o}{.}\PY{n}{transit\PYZus{}time\PYZus{}at\PYZus{}max\PYZus{}power}\PY{o}{.}\PY{n}{value}
+\PY{n}{duration} \PY{o}{=} \PY{n}{periodogram}\PY{o}{.}\PY{n}{duration\PYZus{}at\PYZus{}max\PYZus{}power}\PY{o}{.}\PY{n}{value}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Estimated Period:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{period}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Transit Time (t0):}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{t0}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Duration:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{duration}\PY{p}{)}
+
+\PY{n}{periodogram}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Estimated Period: 4.167576082639792
+Transit Time (t0): 3128.911923163122
+Duration: 0.15
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_13_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{8}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} Save cleaned data}
+\PY{n}{df} \PY{o}{=} \PY{n}{pd}\PY{o}{.}\PY{n}{DataFrame}\PY{p}{(}\PY{p}{\PYZob{}}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{time}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{time}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{flux}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{flux}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{flux\PYZus{}err}\PY{l+s+s1}{\PYZsq{}}\PY{p}{:} \PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{flux\PYZus{}err}\PY{p}{\PYZcb{}}\PY{p}{)}
+\PY{n}{df}\PY{o}{.}\PY{n}{to\PYZus{}csv}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{KELT\PYZhy{}10b\PYZus{}lightcurve.csv}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{index}\PY{o}{=}\PY{k+kc}{False}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{9}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} The \PYZsq{}period\PYZsq{} variable is now defined from the previous cell.}
+\PY{c+c1}{\PYZsh{} We will use the \PYZsq{}period\PYZsq{} variable directly and format it in the plot title.}
+
+\PY{c+c1}{\PYZsh{} Fold: phase = (time \PYZpc{} period) / period}
+\PY{c+c1}{\PYZsh{} Note: lc\PYZus{}norm.time is an astropy.time.Time object, which does not directly support the modulo operator (\PYZpc{}) with floats.}
+\PY{c+c1}{\PYZsh{} To fix this, we need to convert lc\PYZus{}norm.time to its value (e.g., in days) before performing the modulo operation.}
+\PY{n}{phase} \PY{o}{=} \PY{p}{(}\PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{time}\PY{o}{.}\PY{n}{value} \PY{o}{\PYZpc{}} \PY{n}{period} \PY{p}{)} \PY{o}{/} \PY{n}{period}
+
+\PY{c+c1}{\PYZsh{} Sort by phase for better plotting}
+\PY{n}{sorted\PYZus{}idx} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{argsort}\PY{p}{(}\PY{n}{phase}\PY{p}{)}
+\PY{n}{phase\PYZus{}sorted} \PY{o}{=} \PY{n}{phase}\PY{p}{[}\PY{n}{sorted\PYZus{}idx}\PY{p}{]}
+\PY{n}{flux\PYZus{}sorted} \PY{o}{=} \PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{flux}\PY{p}{[}\PY{n}{sorted\PYZus{}idx}\PY{p}{]}
+
+\PY{c+c1}{\PYZsh{} Plot folded light curve}
+\PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{10}\PY{p}{,} \PY{l+m+mi}{5}\PY{p}{)}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{scatter}\PY{p}{(}\PY{n}{phase}\PY{p}{,} \PY{n}{lc\PYZus{}norm}\PY{o}{.}\PY{n}{flux}\PY{p}{,} \PY{n}{s}\PY{o}{=}\PY{l+m+mf}{0.5}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.5}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Folded data}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Orbital Phase}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Normalized Flux}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{c+c1}{\PYZsh{} Fix the title to use the correct \PYZsq{}period\PYZsq{} variable and f\PYZhy{}string syntax, and update the target name}
+\PY{n}{plt}\PY{o}{.}\PY{n}{title}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Folded Light Curve KELT\PYZhy{}10b (Period = }\PY{l+s+si}{\PYZob{}}\PY{n}{period}\PY{l+s+si}{:}\PY{l+s+s1}{.6f}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s1}{ days)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{grid}\PY{p}{(}\PY{k+kc}{True}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.3}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{savefig}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{folded\PYZus{}lightcurve.png}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{dpi}\PY{o}{=}\PY{l+m+mi}{150}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_15_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{10}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+\PY{c+c1}{\PYZsh{} this function below folds the data while centering the data around mid\PYZhy{}transit}
+\PY{n}{lc\PYZus{}fold} \PY{o}{=} \PY{n}{lc}\PY{o}{.}\PY{n}{fold}\PY{p}{(}\PY{n}{period}\PY{o}{=}\PY{n}{period}\PY{p}{,} \PY{n}{epoch\PYZus{}time}\PY{o}{=}\PY{n}{t0}\PY{p}{)} \PY{c+c1}{\PYZsh{} Changed t0 to epoch\PYZus{}time to address deprecation warning}
+\PY{c+c1}{\PYZsh{}we are specifying the desired region AKA \PYZdq{}window\PYZdq{} which must be more than transit duration}
+\PY{n}{half\PYZus{}window} \PY{o}{=} \PY{l+m+mf}{1.5} \PY{o}{*} \PY{n}{duration} \PY{c+c1}{\PYZsh{} Removed .value}
+\PY{c+c1}{\PYZsh{}here we are removing data before and after our window.}
+\PY{n}{mask} \PY{o}{=} \PY{p}{(}\PY{n}{lc\PYZus{}fold}\PY{o}{.}\PY{n}{time}\PY{o}{.}\PY{n}{value} \PY{o}{\PYZgt{}} \PY{o}{\PYZhy{}}\PY{n}{half\PYZus{}window}\PY{p}{)} \PY{o}{\PYZam{}} \PY{p}{(}\PY{n}{lc\PYZus{}fold}\PY{o}{.}\PY{n}{time}\PY{o}{.}\PY{n}{value} \PY{o}{\PYZlt{}} \PY{n}{half\PYZus{}window}\PY{p}{)}
+\PY{n}{transit\PYZus{}lc} \PY{o}{=} \PY{n}{lc\PYZus{}fold}\PY{p}{[}\PY{n}{mask}\PY{p}{]}
+
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{6}\PY{p}{,}\PY{l+m+mi}{4}\PY{p}{)}\PY{p}{)}
+\PY{c+c1}{\PYZsh{}those are just a fitted scatter points for better visualization}
+\PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{scatter}\PY{p}{(}\PY{n}{marker}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{.}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{s}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{black}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.7}\PY{p}{)}
+\PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{bin}\PY{p}{(}\PY{n}{time\PYZus{}bin\PYZus{}size}\PY{o}{=}\PY{n}{duration}\PY{o}{/}\PY{l+m+mi}{20}\PY{p}{)}\PY{o}{.}\PY{n}{scatter}\PY{p}{(}\PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{s}\PY{o}{=}\PY{l+m+mi}{30}\PY{p}{)} \PY{c+c1}{\PYZsh{} Removed .value}
+\PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Phase (days)}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Normalized Flux}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{title}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{KELT\PYZhy{}10b Primary Transit}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    
+    \begin{Verbatim}[commandchars=\\\{\}]
+<Figure size 600x400 with 0 Axes>
+    \end{Verbatim}
+
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_16_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_16_2.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \hypertarget{part-2-pytransit}{%
+\subsubsection{part 2: pytransit}\label{part-2-pytransit}}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{11}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!}pip install pytransit
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Requirement already satisfied: pytransit in /root/.local/lib/python3.12/site-
+packages (2.6.19)
+Requirement already satisfied: arviz in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (0.22.0)
+Requirement already satisfied: numpy>=2.0.0 in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (2.0.2)
+Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (1.16.3)
+Requirement already satisfied: pandas in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (2.2.2)
+Requirement already satisfied: xarray in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (2025.12.0)
+Requirement already satisfied: tables in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (3.10.2)
+Requirement already satisfied: uncertainties in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (3.2.3)
+Requirement already satisfied: numba in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (0.60.0)
+Requirement already satisfied: astropy in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (7.2.0)
+Requirement already satisfied: matplotlib in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (3.10.0)
+Requirement already satisfied: tqdm in /usr/local/lib/python3.12/dist-packages
+(from pytransit) (4.67.3)
+Requirement already satisfied: semantic\_version in
+/usr/local/lib/python3.12/dist-packages (from pytransit) (2.10.0)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (75.2.0)
+Requirement already satisfied: deprecated in /root/.local/lib/python3.12/site-
+packages (from pytransit) (1.3.1)
+Requirement already satisfied: seaborn in /usr/local/lib/python3.12/dist-
+packages (from pytransit) (0.13.2)
+Requirement already satisfied: emcee in /root/.local/lib/python3.12/site-
+packages (from pytransit) (3.1.6)
+Requirement already satisfied: pyopencl in /root/.local/lib/python3.12/site-
+packages (from pytransit) (2026.1.2)
+Requirement already satisfied: corner in /root/.local/lib/python3.12/site-
+packages (from pytransit) (2.2.3)
+Requirement already satisfied: celerite in /root/.local/lib/python3.12/site-
+packages (from pytransit) (0.4.3)
+Requirement already satisfied: meepmeep>=0.8.0 in
+/root/.local/lib/python3.12/site-packages (from pytransit) (0.8.0)
+Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-
+packages (from arviz->pytransit) (26.0)
+Requirement already satisfied: h5netcdf>=1.0.2 in
+/usr/local/lib/python3.12/dist-packages (from arviz->pytransit) (1.8.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in
+/usr/local/lib/python3.12/dist-packages (from arviz->pytransit) (4.15.0)
+Requirement already satisfied: xarray-einstats>=0.3 in
+/usr/local/lib/python3.12/dist-packages (from arviz->pytransit) (0.10.0)
+Requirement already satisfied: contourpy>=1.0.1 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib->pytransit) (1.3.3)
+Requirement already satisfied: cycler>=0.10 in /usr/local/lib/python3.12/dist-
+packages (from matplotlib->pytransit) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib->pytransit) (4.62.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib->pytransit) (1.5.0)
+Requirement already satisfied: pillow>=8 in /usr/local/lib/python3.12/dist-
+packages (from matplotlib->pytransit) (11.3.0)
+Requirement already satisfied: pyparsing>=2.3.1 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib->pytransit) (3.3.2)
+Requirement already satisfied: python-dateutil>=2.7 in
+/usr/local/lib/python3.12/dist-packages (from matplotlib->pytransit)
+(2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-
+packages (from pandas->pytransit) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-
+packages (from pandas->pytransit) (2026.1)
+Requirement already satisfied: pyerfa>=2.0.1.1 in
+/usr/local/lib/python3.12/dist-packages (from astropy->pytransit) (2.0.1.5)
+Requirement already satisfied: astropy-iers-data>=0.2025.10.27.0.39.10 in
+/usr/local/lib/python3.12/dist-packages (from astropy->pytransit)
+(0.2026.4.6.0.54.57)
+Requirement already satisfied: PyYAML>=6.0.0 in /usr/local/lib/python3.12/dist-
+packages (from astropy->pytransit) (6.0.3)
+Requirement already satisfied: wrapt<3,>=1.10 in /usr/local/lib/python3.12/dist-
+packages (from deprecated->pytransit) (2.1.2)
+Requirement already satisfied: llvmlite<0.44,>=0.43.0dev0 in
+/usr/local/lib/python3.12/dist-packages (from numba->pytransit) (0.43.0)
+Requirement already satisfied: platformdirs>=2.2 in
+/usr/local/lib/python3.12/dist-packages (from pyopencl->pytransit) (4.9.6)
+Requirement already satisfied: pytools>=2025.1.6 in
+/root/.local/lib/python3.12/site-packages (from pyopencl->pytransit) (2026.1)
+Requirement already satisfied: numexpr>=2.6.2 in /usr/local/lib/python3.12/dist-
+packages (from tables->pytransit) (2.14.1)
+Requirement already satisfied: py-cpuinfo in /usr/local/lib/python3.12/dist-
+packages (from tables->pytransit) (9.0.0)
+Requirement already satisfied: blosc2>=2.3.0 in /usr/local/lib/python3.12/dist-
+packages (from tables->pytransit) (4.1.2)
+Requirement already satisfied: ndindex in /usr/local/lib/python3.12/dist-
+packages (from blosc2>=2.3.0->tables->pytransit) (1.10.1)
+Requirement already satisfied: msgpack in /usr/local/lib/python3.12/dist-
+packages (from blosc2>=2.3.0->tables->pytransit) (1.1.2)
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-
+packages (from blosc2>=2.3.0->tables->pytransit) (2.32.4)
+Requirement already satisfied: six>=1.5 in /usr/local/lib/python3.12/dist-
+packages (from python-dateutil>=2.7->matplotlib->pytransit) (1.17.0)
+Requirement already satisfied: siphash24>=1.6 in
+/root/.local/lib/python3.12/site-packages (from
+pytools>=2025.1.6->pyopencl->pytransit) (1.8)
+Requirement already satisfied: charset\_normalizer<4,>=2 in
+/usr/local/lib/python3.12/dist-packages (from
+requests->blosc2>=2.3.0->tables->pytransit) (3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-
+packages (from requests->blosc2>=2.3.0->tables->pytransit) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in
+/usr/local/lib/python3.12/dist-packages (from
+requests->blosc2>=2.3.0->tables->pytransit) (2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in
+/usr/local/lib/python3.12/dist-packages (from
+requests->blosc2>=2.3.0->tables->pytransit) (2026.2.25)
+    \end{Verbatim}
+
+    \hypertarget{measure-transit-depth-from-folded-data}{%
+\subsection{6. Measure transit depth from folded
+data}\label{measure-transit-depth-from-folded-data}}
+
+We define a function that separates in‑transit and out‑of‑transit
+phases, then computes the flux deficit. This gives an initial estimate
+of the transit depth and the planet‑to‑star radius ratio (Rp/Rs).
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{12}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{c+c1}{\PYZsh{}define  a function}
+\PY{k}{def} \PY{n+nf}{measure\PYZus{}transit\PYZus{}depth}\PY{p}{(}\PY{n}{phase}\PY{p}{,} \PY{n}{flux}\PY{p}{,} \PY{n}{period}\PY{p}{,} \PY{n}{duration}\PY{p}{,} \PY{n}{t0}\PY{p}{)}\PY{p}{:}
+    \PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    phase     : array of orbital phase}
+\PY{l+s+sd}{    flux      : array of normalized flux}
+\PY{l+s+sd}{    period    : orbital period (days)}
+\PY{l+s+sd}{    duration  : transit duration (days)}
+\PY{l+s+sd}{    t0        : mid\PYZhy{}transit time (same units as phase*period)}
+\PY{l+s+sd}{    The last three arguments are already with the right units}
+
+\PY{l+s+sd}{    Returns baseline\PYZus{}flux, in\PYZus{}transit\PYZus{}flux, depth}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+
+    \PY{c+c1}{\PYZsh{}convert duration in days to phase fraction (as our data now phase vs flux not time!!)}
+    \PY{n}{duration\PYZus{}phase} \PY{o}{=} \PY{n}{duration} \PY{o}{/} \PY{n}{period}
+
+    \PY{c+c1}{\PYZsh{}we did the centering earlier so our center will be zero for sure}
+    \PY{n}{transit\PYZus{}center} \PY{o}{=} \PY{l+m+mf}{0.0}
+
+    \PY{c+c1}{\PYZsh{}mask for in\PYZhy{}transit points}
+    \PY{l+s+sd}{\PYZsq{}\PYZsq{}\PYZsq{}}
+\PY{l+s+sd}{    The next two lines , in\PYZus{}transit\PYZus{}mask takes data with phase less than duration(in phase fraction)/2}
+\PY{l+s+sd}{    so it  can take the part where flux decreases only}
+\PY{l+s+sd}{    and \PYZti{} is an operatore called bitwise not , we use to assign everything that is not in\PYZus{}transit\PYZus{}mask to True}
+\PY{l+s+sd}{    and everything that is in\PYZus{}transit\PYZus{}mask to False}
+\PY{l+s+sd}{    \PYZsq{}\PYZsq{}\PYZsq{}}
+    \PY{n}{in\PYZus{}transit\PYZus{}mask} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{abs}\PY{p}{(}\PY{n}{phase} \PY{o}{\PYZhy{}} \PY{n}{transit\PYZus{}center}\PY{p}{)} \PY{o}{\PYZlt{}} \PY{n}{duration\PYZus{}phase} \PY{o}{/} \PY{l+m+mi}{2}
+    \PY{n}{baseline\PYZus{}mask}   \PY{o}{=} \PY{o}{\PYZti{}}\PY{n}{in\PYZus{}transit\PYZus{}mask}
+
+    \PY{c+c1}{\PYZsh{}calculate flux levels}
+    \PY{n}{baseline\PYZus{}flux} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{flux}\PY{p}{[}\PY{n}{baseline\PYZus{}mask}\PY{p}{]}\PY{p}{)}
+    \PY{n}{in\PYZus{}transit\PYZus{}flux} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{n}{flux}\PY{p}{[}\PY{n}{in\PYZus{}transit\PYZus{}mask}\PY{p}{]}\PY{p}{)}
+    \PY{n}{depth} \PY{o}{=} \PY{n}{baseline\PYZus{}flux} \PY{o}{\PYZhy{}} \PY{n}{in\PYZus{}transit\PYZus{}flux}
+
+    \PY{k}{return} \PY{n}{baseline\PYZus{}flux}\PY{p}{,} \PY{n}{in\PYZus{}transit\PYZus{}flux}\PY{p}{,} \PY{n}{depth}
+
+\PY{n}{phase} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{phase}\PY{p}{)}
+\PY{n}{flux}  \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{array}\PY{p}{(}\PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{flux}\PY{p}{)}
+
+\PY{n}{baseline}\PY{p}{,} \PY{n}{in\PYZus{}tr}\PY{p}{,} \PY{n}{depth} \PY{o}{=} \PY{n}{measure\PYZus{}transit\PYZus{}depth}\PY{p}{(}\PY{n}{phase}\PY{p}{,} \PY{n}{flux}\PY{p}{,} \PY{n}{period}\PY{p}{,} \PY{n}{duration}\PY{p}{,} \PY{n}{t0}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Baseline flux:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{baseline}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Median in\PYZhy{}transit flux:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{in\PYZus{}tr}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Transit depth:}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{depth}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+WARNING: TimeDeltaMissingUnitWarning: Numerical value without unit or explicit
+format passed to TimeDelta, assuming days [astropy.time.core]
+WARNING:astroquery:TimeDeltaMissingUnitWarning: Numerical value without unit or
+explicit format passed to TimeDelta, assuming days
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Baseline flux: 0.9969517
+Median in-transit flux: 0.98484325
+Transit depth: 0.012108445
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{13}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} relative size is proportional to root square of depth , we can take lower and upper limits  of the depth around the calculated depth}
+\PY{n}{depth} \PY{o}{=} \PY{n+nb}{abs}\PY{p}{(}\PY{n}{depth}\PY{p}{)}
+\PY{n}{max\PYZus{}size} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{depth} \PY{o}{+} \PY{n}{depth}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{20}\PY{o}{/}\PY{l+m+mi}{100}\PY{p}{)}\PY{p}{)}
+\PY{n}{min\PYZus{}size} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{sqrt}\PY{p}{(}\PY{n}{depth} \PY{o}{\PYZhy{}} \PY{n}{depth}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{20}\PY{o}{/}\PY{l+m+mi}{100}\PY{p}{)}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{maximum size: }\PY{l+s+si}{\PYZob{}}\PY{n}{max\PYZus{}size}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{minimum size: }\PY{l+s+si}{\PYZob{}}\PY{n}{min\PYZus{}size}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{ini\PYZus{}size} \PY{o}{=} \PY{p}{(}\PY{n}{min\PYZus{}size} \PY{o}{+} \PY{n}{max\PYZus{}size}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{2}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+sa}{f}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{initial size: }\PY{l+s+si}{\PYZob{}}\PY{n}{ini\PYZus{}size}\PY{l+s+si}{\PYZcb{}}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+maximum size: 0.12054100632667542
+minimum size: 0.09842132031917572
+initial size: 0.10948116332292557
+    \end{Verbatim}
+
+    \hypertarget{query-stellar-parameters-mass-and-radius-from-nasa-exoplanet-archive}{%
+\subsection{7. Query stellar parameters (mass and radius) from NASA
+Exoplanet
+Archive}\label{query-stellar-parameters-mass-and-radius-from-nasa-exoplanet-archive}}
+
+To convert the transit depth into a physical planet radius, we need the
+star's radius. We query the archive using the TIC ID.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{14}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{o}{!}pip install astropy astroquery
+   \PY{c+c1}{\PYZsh{} All optional and test dependencies}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Requirement already satisfied: astropy in /usr/local/lib/python3.12/dist-
+packages (7.2.0)
+Requirement already satisfied: astroquery in /usr/local/lib/python3.12/dist-
+packages (0.4.11)
+Requirement already satisfied: numpy>=1.24 in /usr/local/lib/python3.12/dist-
+packages (from astropy) (2.0.2)
+Requirement already satisfied: pyerfa>=2.0.1.1 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (2.0.1.5)
+Requirement already satisfied: astropy-iers-data>=0.2025.10.27.0.39.10 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (0.2026.4.6.0.54.57)
+Requirement already satisfied: PyYAML>=6.0.0 in /usr/local/lib/python3.12/dist-
+packages (from astropy) (6.0.3)
+Requirement already satisfied: packaging>=22.0.0 in
+/usr/local/lib/python3.12/dist-packages (from astropy) (26.0)
+Requirement already satisfied: requests>=2.19 in /usr/local/lib/python3.12/dist-
+packages (from astroquery) (2.32.4)
+Requirement already satisfied: beautifulsoup4>=4.8 in
+/usr/local/lib/python3.12/dist-packages (from astroquery) (4.13.5)
+Requirement already satisfied: html5lib>=0.999 in
+/usr/local/lib/python3.12/dist-packages (from astroquery) (1.1)
+Requirement already satisfied: keyring>=15.0 in /usr/local/lib/python3.12/dist-
+packages (from astroquery) (25.7.0)
+Requirement already satisfied: pyvo>=1.5 in /usr/local/lib/python3.12/dist-
+packages (from astroquery) (1.8.1)
+Requirement already satisfied: soupsieve>1.2 in /usr/local/lib/python3.12/dist-
+packages (from beautifulsoup4>=4.8->astroquery) (2.8.3)
+Requirement already satisfied: typing-extensions>=4.0.0 in
+/usr/local/lib/python3.12/dist-packages (from beautifulsoup4>=4.8->astroquery)
+(4.15.0)
+Requirement already satisfied: six>=1.9 in /usr/local/lib/python3.12/dist-
+packages (from html5lib>=0.999->astroquery) (1.17.0)
+Requirement already satisfied: webencodings in /usr/local/lib/python3.12/dist-
+packages (from html5lib>=0.999->astroquery) (0.5.1)
+Requirement already satisfied: SecretStorage>=3.2 in
+/usr/local/lib/python3.12/dist-packages (from keyring>=15.0->astroquery) (3.5.0)
+Requirement already satisfied: jeepney>=0.4.2 in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery) (0.9.0)
+Requirement already satisfied: jaraco.classes in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery) (3.4.0)
+Requirement already satisfied: jaraco.functools in
+/usr/local/lib/python3.12/dist-packages (from keyring>=15.0->astroquery) (4.4.0)
+Requirement already satisfied: jaraco.context in /usr/local/lib/python3.12/dist-
+packages (from keyring>=15.0->astroquery) (6.1.2)
+Requirement already satisfied: charset\_normalizer<4,>=2 in
+/usr/local/lib/python3.12/dist-packages (from requests>=2.19->astroquery)
+(3.4.7)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-
+packages (from requests>=2.19->astroquery) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in
+/usr/local/lib/python3.12/dist-packages (from requests>=2.19->astroquery)
+(2.5.0)
+Requirement already satisfied: certifi>=2017.4.17 in
+/usr/local/lib/python3.12/dist-packages (from requests>=2.19->astroquery)
+(2026.2.25)
+Requirement already satisfied: cryptography>=2.0 in
+/usr/local/lib/python3.12/dist-packages (from
+SecretStorage>=3.2->keyring>=15.0->astroquery) (43.0.3)
+Requirement already satisfied: more-itertools in /usr/local/lib/python3.12/dist-
+packages (from jaraco.classes->keyring>=15.0->astroquery) (10.8.0)
+Requirement already satisfied: cffi>=1.12 in /usr/local/lib/python3.12/dist-
+packages (from cryptography>=2.0->SecretStorage>=3.2->keyring>=15.0->astroquery)
+(2.0.0)
+Requirement already satisfied: pycparser in /usr/local/lib/python3.12/dist-
+packages (from
+cffi>=1.12->cryptography>=2.0->SecretStorage>=3.2->keyring>=15.0->astroquery)
+(3.0)
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{15}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{from} \PY{n+nn}{astroquery}\PY{n+nn}{.}\PY{n+nn}{nasa\PYZus{}exoplanet\PYZus{}archive} \PY{k+kn}{import} \PY{n}{NasaExoplanetArchive}
+
+\PY{c+c1}{\PYZsh{} we will use the archive below to find stellar mass and radius of main star and you can find the spectral type using column name \PYZsq{}st\PYZus{}spectype\PYZsq{}}
+\PY{n}{result} \PY{o}{=} \PY{n}{NasaExoplanetArchive}\PY{o}{.}\PY{n}{query\PYZus{}object}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{TIC 269217040}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{result}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+/tmp/ipykernel\_7323/2646133710.py:1: DeprecationWarning: the
+``nasa\_exoplanet\_archive`` module has been moved to
+astroquery.ipac.nexsci.nasa\_exoplanet\_archive, please update your imports.
+  from astroquery.nasa\_exoplanet\_archive import NasaExoplanetArchive
+    \end{Verbatim}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+st\_mass  st\_rad
+solMass   Rsun
+------- -------
+    nan 1.15599
+    nan   1.209
+  1.112   1.209
+    nan     nan
+  1.112   1.209
+    \end{Verbatim}
+
+    \hypertarget{compute-scaled-semimajor-axis-ars-using-keplers-third-law}{%
+\subsection{8. Compute scaled semi‑major axis (a/Rs) using Kepler's
+third
+law}\label{compute-scaled-semimajor-axis-ars-using-keplers-third-law}}
+
+From the orbital period and stellar mass, we calculate the orbit size
+relative to the stellar radius. This is a key input for the transit
+model.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{16}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{from} \PY{n+nn}{astropy}\PY{n+nn}{.}\PY{n+nn}{table} \PY{k+kn}{import} \PY{n}{Table}
+
+\PY{c+c1}{\PYZsh{}make a copy of the two columns}
+\PY{n}{table} \PY{o}{=} \PY{n}{result}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}
+
+\PY{c+c1}{\PYZsh{}convert masked values or bad strings into np.nan}
+\PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]} \PY{o}{=} \PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{n+nb}{float}\PY{p}{)}
+\PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}  \PY{o}{=} \PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{astype}\PY{p}{(}\PY{n+nb}{float}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}keep only rows where neither is nan}
+\PY{n}{mask} \PY{o}{=} \PY{o}{\PYZti{}}\PY{n}{np}\PY{o}{.}\PY{n}{isnan}\PY{p}{(}\PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)} \PY{o}{\PYZam{}} \PY{o}{\PYZti{}}\PY{n}{np}\PY{o}{.}\PY{n}{isnan}\PY{p}{(}\PY{n}{table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{p}{)}
+\PY{n}{clean\PYZus{}table} \PY{o}{=} \PY{n}{table}\PY{p}{[}\PY{n}{mask}\PY{p}{]}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{clean\PYZus{}table}\PY{p}{)}
+\PY{n}{mean\PYZus{}Ms}\PY{o}{=}\PY{n}{clean\PYZus{}table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}mass}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{)}\PY{o}{.}\PY{n}{value} \PY{c+c1}{\PYZsh{} Extract numerical value}
+\PY{n}{mean\PYZus{}Rs}\PY{o}{=}\PY{n}{clean\PYZus{}table}\PY{p}{[}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{st\PYZus{}rad}\PY{l+s+s1}{\PYZsq{}}\PY{p}{]}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{)}\PY{o}{.}\PY{n}{value}  \PY{c+c1}{\PYZsh{} Extract numerical value}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{mean\PYZus{}Ms}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{mean\PYZus{}Rs}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+st\_mass st\_rad
+solMass  Rsun
+------- ------
+  1.112  1.209
+  1.112  1.209
+1.112
+1.209
+    \end{Verbatim}
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{17}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{from} \PY{n+nn}{astropy}\PY{n+nn}{.}\PY{n+nn}{constants} \PY{k+kn}{import} \PY{n}{G}\PY{p}{,} \PY{n}{M\PYZus{}sun}\PY{p}{,} \PY{n}{R\PYZus{}sun}
+\PY{k+kn}{import} \PY{n+nn}{astropy}\PY{n+nn}{.}\PY{n+nn}{units} \PY{k}{as} \PY{n+nn}{u}
+
+\PY{k}{def} \PY{n+nf}{a\PYZus{}over\PYZus{}rstar}\PY{p}{(}\PY{n}{P\PYZus{}quantity}\PY{p}{,} \PY{n}{M\PYZus{}star\PYZus{}solar\PYZus{}val} \PY{o}{=} \PY{n}{mean\PYZus{}Ms}\PY{p}{,} \PY{n}{R\PYZus{}star\PYZus{}solar\PYZus{}val} \PY{o}{=} \PY{n}{mean\PYZus{}Rs}\PY{p}{)}\PY{p}{:}
+    \PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{    Compute semi\PYZhy{}major axis / stellar radius (a/R*) for a planet.}
+
+\PY{l+s+sd}{    Parameters}
+\PY{l+s+sd}{    \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{l+s+sd}{    P\PYZus{}quantity : astropy.units.Quantity}
+\PY{l+s+sd}{        Orbital period with units (e.g., u.day).}
+\PY{l+s+sd}{    M\PYZus{}star\PYZus{}solar\PYZus{}val : float}
+\PY{l+s+sd}{        Stellar mass in solar masses (numerical value).}
+\PY{l+s+sd}{    R\PYZus{}star\PYZus{}solar\PYZus{}val : float}
+\PY{l+s+sd}{        Stellar radius in solar radii (numerical value).}
+
+\PY{l+s+sd}{    Returns}
+\PY{l+s+sd}{    \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{l+s+sd}{    float}
+\PY{l+s+sd}{        a/R* (dimensionless)}
+\PY{l+s+sd}{    \PYZdq{}\PYZdq{}\PYZdq{}}
+    \PY{c+c1}{\PYZsh{} Convert P to SI units (seconds)}
+    \PY{n}{P\PYZus{}s} \PY{o}{=} \PY{n}{P\PYZus{}quantity}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{n}{u}\PY{o}{.}\PY{n}{s}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} Convert M\PYZus{}star\PYZus{}solar\PYZus{}val and R\PYZus{}star\PYZus{}solar\PYZus{}val to astropy Quantity objects}
+    \PY{n}{M\PYZus{}star\PYZus{}abs} \PY{o}{=} \PY{n}{M\PYZus{}star\PYZus{}solar\PYZus{}val} \PY{o}{*} \PY{n}{u}\PY{o}{.}\PY{n}{M\PYZus{}sun}
+    \PY{n}{R\PYZus{}star\PYZus{}abs} \PY{o}{=} \PY{n}{R\PYZus{}star\PYZus{}solar\PYZus{}val} \PY{o}{*} \PY{n}{u}\PY{o}{.}\PY{n}{R\PYZus{}sun}
+
+    \PY{c+c1}{\PYZsh{} Kepler\PYZsq{}s third law: a\PYZca{}3 = (G * M\PYZus{}star * P\PYZca{}2) / (4π\PYZca{}2)}
+    \PY{c+c1}{\PYZsh{} G is in default SI units (m\PYZca{}3 kg\PYZca{}\PYZhy{}1 s\PYZca{}\PYZhy{}2)}
+    \PY{n}{a\PYZus{}cubed} \PY{o}{=} \PY{p}{(}\PY{n}{G} \PY{o}{*} \PY{n}{M\PYZus{}star\PYZus{}abs} \PY{o}{*} \PY{n}{P\PYZus{}s}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)} \PY{o}{/} \PY{p}{(}\PY{l+m+mf}{4.0} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{pi}\PY{o}{*}\PY{o}{*}\PY{l+m+mi}{2}\PY{p}{)}
+    \PY{n}{a} \PY{o}{=} \PY{n}{a\PYZus{}cubed}\PY{o}{*}\PY{o}{*}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{l+m+mi}{3}\PY{p}{)} \PY{c+c1}{\PYZsh{} \PYZsq{}a\PYZsq{} will be in meters}
+
+    \PY{c+c1}{\PYZsh{} Convert \PYZsq{}a\PYZsq{} to the same units as R\PYZus{}star\PYZus{}abs (e.g., solar radii) for a dimensionless ratio}
+    \PY{n}{a\PYZus{}Rstar\PYZus{}units} \PY{o}{=} \PY{n}{a}\PY{o}{.}\PY{n}{to}\PY{p}{(}\PY{n}{R\PYZus{}star\PYZus{}abs}\PY{o}{.}\PY{n}{unit}\PY{p}{)}
+
+    \PY{c+c1}{\PYZsh{} Return dimensionless a/R*}
+    \PY{k}{return} \PY{p}{(}\PY{n}{a\PYZus{}Rstar\PYZus{}units} \PY{o}{/} \PY{n}{R\PYZus{}star\PYZus{}abs}\PY{p}{)}\PY{o}{.}\PY{n}{value}
+
+\PY{c+c1}{\PYZsh{} Call the function by converting \PYZsq{}period\PYZsq{} (numpy.float64) into an astropy Quantity object}
+
+\PY{n}{scaled\PYZus{}a} \PY{o}{=} \PY{n}{a\PYZus{}over\PYZus{}rstar}\PY{p}{(}\PY{n}{period} \PY{o}{*} \PY{n}{u}\PY{o}{.}\PY{n}{day}\PY{p}{)}
+\PY{n}{scaled\PYZus{}a}
+\end{Verbatim}
+\end{tcolorbox}
+
+            \begin{tcolorbox}[breakable, size=fbox, boxrule=.5pt, pad at break*=1mm, opacityfill=0]
+\prompt{Out}{outcolor}{17}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+MaskedNDArray(9.33903731)
+\end{Verbatim}
+\end{tcolorbox}
+        
+    \hypertarget{estimate-minimum-orbital-inclination-geometry-constraint}{%
+\subsection{9. Estimate minimum orbital inclination (geometry
+constraint)}\label{estimate-minimum-orbital-inclination-geometry-constraint}}
+
+For a transit to occur, the impact parameter must be ≤ 1 + Rp/Rs. This
+gives a lower bound on inclination. We use this to set realistic bounds
+for fitting.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{18}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{c+c1}{\PYZsh{} i can go from 0 \PYZhy{}\PYZhy{}\PYZgt{} 90}
+\PY{n}{max\PYZus{}i} \PY{o}{=} \PY{l+m+mi}{90}
+\PY{c+c1}{\PYZsh{}i\PYZus{}min is quite important as it has relation to the condition for a planet to transit in the first place!}
+\PY{k}{def} \PY{n+nf}{min\PYZus{}i}\PY{p}{(}\PY{n}{a}\PY{p}{,}\PY{n}{sizeP}\PY{p}{)}\PY{p}{:}
+  \PY{n}{b\PYZus{}max} \PY{o}{=} \PY{l+m+mi}{1}\PY{o}{+}\PY{n}{sizeP}
+  \PY{n}{i} \PY{o}{=}\PY{n}{np}\PY{o}{.}\PY{n}{arccos}\PY{p}{(}\PY{p}{(}\PY{l+m+mi}{1}\PY{o}{/}\PY{n}{a}\PY{p}{)}\PY{o}{*}\PY{p}{(}\PY{n}{b\PYZus{}max}\PY{p}{)}\PY{p}{)}
+  \PY{k}{return} \PY{n}{i}
+\PY{n}{mini\PYZus{}i} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{min\PYZus{}i}\PY{p}{(}\PY{n}{scaled\PYZus{}a}\PY{p}{,}\PY{n}{max\PYZus{}size}\PY{p}{)}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{mini\PYZus{}i}\PY{p}{)}
+\PY{n}{ini\PYZus{}i} \PY{o}{=} \PY{p}{(}\PY{n}{mini\PYZus{}i} \PY{o}{+} \PY{n}{max\PYZus{}i}\PY{p}{)}\PY{o}{/}\PY{l+m+mi}{2}
+\PY{n+nb}{print}\PY{p}{(}\PY{n}{ini\PYZus{}i}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+83.10878421403754
+86.55439210701877
+    \end{Verbatim}
+
+    \hypertarget{fit-the-transit-model-using-pytransit-leastsquares}{%
+\subsection{10. Fit the transit model using PyTransit
+(least‑squares)}\label{fit-the-transit-model-using-pytransit-leastsquares}}
+
+We implement a quadratic limb‑darkening transit model. The parameters
+are: Rp/Rs (k), mid‑transit time offset (dt), baseline offset (c0), a/Rs
+(a), inclination (inc), and two limb‑darkening coefficients (u1, u2). We
+use scipy.optimize.least\_squares to minimize the residuals.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{19}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{k+kn}{import} \PY{n+nn}{numpy} \PY{k}{as} \PY{n+nn}{np}
+\PY{k+kn}{import} \PY{n+nn}{matplotlib}\PY{n+nn}{.}\PY{n+nn}{pyplot} \PY{k}{as} \PY{n+nn}{plt}
+
+\PY{c+c1}{\PYZsh{} import a transit light curve with quadratic limb darkening model}
+\PY{k+kn}{from} \PY{n+nn}{pytransit} \PY{k+kn}{import} \PY{n}{QuadraticModel}
+
+\PY{c+c1}{\PYZsh{} import optimization called least squares to fit}
+\PY{k+kn}{from} \PY{n+nn}{scipy}\PY{n+nn}{.}\PY{n+nn}{optimize} \PY{k+kn}{import} \PY{n}{least\PYZus{}squares}
+
+\PY{c+c1}{\PYZsh{} extract values of time and flux and if there is flux\PYZus{}err extract also if it is not available , set ferr (flux\PYZus{}err) as none}
+\PY{n}{times} \PY{o}{=} \PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{time}\PY{o}{.}\PY{n}{value}
+\PY{n}{flux}  \PY{o}{=} \PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{flux}\PY{o}{.}\PY{n}{value}
+\PY{k}{try}\PY{p}{:}
+    \PY{n}{ferr} \PY{o}{=} \PY{n}{transit\PYZus{}lc}\PY{o}{.}\PY{n}{flux\PYZus{}err}\PY{o}{.}\PY{n}{value}
+\PY{k}{except} \PY{n+ne}{Exception}\PY{p}{:}
+    \PY{n}{ferr} \PY{o}{=} \PY{k+kc}{None}
+
+
+\PY{c+c1}{\PYZsh{}initialize our model}
+\PY{n}{tm} \PY{o}{=} \PY{n}{QuadraticModel}\PY{p}{(}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{}this tells PyTransit at which times we want to compute the theoretical model fluxes}
+\PY{n}{tm}\PY{o}{.}\PY{n}{set\PYZus{}data}\PY{p}{(}\PY{n}{times}\PY{p}{)}     \PY{c+c1}{\PYZsh{} times must be plain floats (days)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{n\PYZus{}passbands =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{tm}\PY{o}{.}\PY{n}{npb}\PY{p}{)} \PY{c+c1}{\PYZsh{}print this if you had trouble putting the paramters as it can be more than 1 passband \PYZdq{}filter\PYZdq{}}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+n\_passbands = 1
+    \end{Verbatim}
+
+    \hypertarget{results-bestfit-transit-model}{%
+\subsection{11. Results: Best‑fit transit
+model}\label{results-bestfit-transit-model}}
+
+The plot shows: - Grey points: observed flux - Orange circles: binned
+data (40 bins) - Red line: best‑fit PyTransit model
+
+From the fit we extract Rp/Rs, a/Rs, inclination, and limb darkening.
+
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{20}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{p} \PY{o}{=}  \PY{n}{period} \PY{c+c1}{\PYZsh{} extracting value of the period}
+\PY{c+c1}{\PYZsh{}Define transit model function}
+\PY{k}{def} \PY{n+nf}{model\PYZus{}given\PYZus{}theta}\PY{p}{(}\PY{n}{theta}\PY{p}{)}\PY{p}{:}
+     \PY{l+s+sd}{\PYZsq{}\PYZsq{}\PYZsq{}}
+\PY{l+s+sd}{     input}
+\PY{l+s+sd}{     \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{l+s+sd}{     list of parameters called theta contain:}
+
+\PY{l+s+sd}{     k : Rp/Rs relative size}
+\PY{l+s+sd}{     dt : mid\PYZhy{}transit}
+\PY{l+s+sd}{     c0 : constant flux offset or baseline}
+\PY{l+s+sd}{     a : scaled semi\PYZhy{}major axis}
+\PY{l+s+sd}{     inc : inclination}
+\PY{l+s+sd}{     [u1,u2]: limb darkening coefficients}
+
+\PY{l+s+sd}{     the function calls the model from pytransit and returns the flux of the model + baseline}
+\PY{l+s+sd}{     paramters required as inputs for the model are :}
+
+\PY{l+s+sd}{     k : Rp/Rs relative size}
+\PY{l+s+sd}{     ldc :[u1,u2] limb darkening coefficients}
+\PY{l+s+sd}{     t0 : mid\PYZhy{}transit}
+\PY{l+s+sd}{     p : period}
+\PY{l+s+sd}{     a : scaled semi\PYZhy{}major axis}
+\PY{l+s+sd}{     i : inclination}
+\PY{l+s+sd}{       \PYZsq{}\PYZsq{}\PYZsq{}}
+     \PY{n}{k}\PY{p}{,} \PY{n}{dt}\PY{p}{,} \PY{n}{c0}\PY{p}{,} \PY{n}{a}\PY{p}{,} \PY{n}{inc}\PY{p}{,} \PY{n}{u1}\PY{p}{,} \PY{n}{u2} \PY{o}{=} \PY{n}{theta}
+     \PY{n}{model\PYZus{}flux} \PY{o}{=} \PY{n}{tm}\PY{o}{.}\PY{n}{evaluate}\PY{p}{(}
+        \PY{n}{k}\PY{o}{=}\PY{n+nb}{float}\PY{p}{(}\PY{n}{k}\PY{p}{)}\PY{p}{,}
+        \PY{n}{ldc}\PY{o}{=}\PY{p}{[}\PY{n+nb}{float}\PY{p}{(}\PY{n}{u1}\PY{p}{)}\PY{p}{,} \PY{n+nb}{float}\PY{p}{(}\PY{n}{u2}\PY{p}{)}\PY{p}{]}\PY{p}{,}
+        \PY{n}{t0}\PY{o}{=}\PY{n+nb}{float}\PY{p}{(}\PY{n}{dt}\PY{p}{)}\PY{p}{,}
+        \PY{n}{p}\PY{o}{=}\PY{n+nb}{float}\PY{p}{(}\PY{n}{p}\PY{p}{)}\PY{p}{,}
+        \PY{n}{a}\PY{o}{=}\PY{n+nb}{float}\PY{p}{(}\PY{n}{a}\PY{p}{)}\PY{p}{,}
+        \PY{n}{i}\PY{o}{=}\PY{n+nb}{float}\PY{p}{(}\PY{n}{inc}\PY{p}{)}
+     \PY{p}{)}
+     \PY{k}{return} \PY{n}{model\PYZus{}flux} \PY{o}{+} \PY{n+nb}{float}\PY{p}{(}\PY{n}{c0}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Residuals}
+\PY{k}{def} \PY{n+nf}{residuals}\PY{p}{(}\PY{n}{theta}\PY{p}{)}\PY{p}{:}
+
+
+  \PY{l+s+sd}{\PYZdq{}\PYZdq{}\PYZdq{}}
+\PY{l+s+sd}{     \PYZti{}mod = model\PYZus{}given\PYZus{}theta(theta) → generate the model flux with the current}
+\PY{l+s+sd}{     guess of parameters.}
+\PY{l+s+sd}{     \PYZti{}If you have flux errors (ferr), we divide by them. That way, the fit gives}
+\PY{l+s+sd}{     more weight to points with smaller errors (like weighted least squares).}
+\PY{l+s+sd}{     \PYZti{}If no errors are available, just return the simple difference.}
+
+\PY{l+s+sd}{     \PYZdq{}\PYZdq{}\PYZdq{}}
+  \PY{n}{mod} \PY{o}{=} \PY{n}{model\PYZus{}given\PYZus{}theta}\PY{p}{(}\PY{n}{theta}\PY{p}{)}
+  \PY{k}{if} \PY{n}{ferr} \PY{o+ow}{is} \PY{o+ow}{not} \PY{k+kc}{None}\PY{p}{:}
+      \PY{k}{return} \PY{p}{(}\PY{n}{mod} \PY{o}{\PYZhy{}} \PY{n}{flux}\PY{p}{)} \PY{o}{/} \PY{n}{ferr}
+  \PY{k}{else}\PY{p}{:}
+      \PY{k}{return} \PY{p}{(}\PY{n}{mod} \PY{o}{\PYZhy{}} \PY{n}{flux}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Initial guesses}
+\PY{n}{theta0} \PY{o}{=} \PY{p}{[}\PY{n}{ini\PYZus{}size}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{n+nb}{float}\PY{p}{(}\PY{n}{scaled\PYZus{}a}\PY{p}{)} \PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{deg2rad}\PY{p}{(}\PY{n}{ini\PYZus{}i}\PY{p}{)}\PY{p}{,} \PY{l+m+mf}{0.1}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{]}
+\PY{c+c1}{\PYZsh{} Bounds: [k, dt, c0, a, i, u1, u2]}
+\PY{n}{lb} \PY{o}{=} \PY{p}{[}\PY{n}{min\PYZus{}size}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.01}\PY{p}{,} \PY{o}{\PYZhy{}}\PY{l+m+mf}{0.05}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{deg2rad}\PY{p}{(}\PY{n}{mini\PYZus{}i}\PY{p}{)}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{,} \PY{l+m+mf}{0.0}\PY{p}{]}
+\PY{n}{ub} \PY{o}{=} \PY{p}{[}\PY{n}{max\PYZus{}size}\PY{p}{,} \PY{l+m+mf}{0.01}\PY{p}{,} \PY{l+m+mf}{0.05}\PY{p}{,} \PY{n}{scaled\PYZus{}a}\PY{o}{*}\PY{l+m+mi}{2} \PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{deg2rad}\PY{p}{(}\PY{n}{max\PYZus{}i}\PY{p}{)}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{,} \PY{l+m+mf}{1.0}\PY{p}{]}
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Initial guess (theta0):}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{theta0}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Lower bounds (lb):}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{lb}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Upper bounds (ub):}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{ub}\PY{p}{)}
+
+
+\PY{c+c1}{\PYZsh{} Fit with least\PYZhy{}squares}
+\PY{n}{res} \PY{o}{=} \PY{n}{least\PYZus{}squares}\PY{p}{(}\PY{n}{residuals}\PY{p}{,} \PY{n}{theta0}\PY{p}{,} \PY{n}{bounds}\PY{o}{=}\PY{p}{(}\PY{n}{lb}\PY{p}{,} \PY{n}{ub}\PY{p}{)}\PY{p}{)}
+\PY{n}{k\PYZus{}fit}\PY{p}{,} \PY{n}{dt\PYZus{}fit}\PY{p}{,} \PY{n}{c0\PYZus{}fit}\PY{p}{,} \PY{n}{a\PYZus{}fit}\PY{p}{,} \PY{n}{inc\PYZus{}fit}\PY{p}{,} \PY{n}{u1\PYZus{}fit}\PY{p}{,} \PY{n}{u2\PYZus{}fit} \PY{o}{=} \PY{n}{res}\PY{o}{.}\PY{n}{x}
+
+\PY{n}{b} \PY{o}{=} \PY{n}{a\PYZus{}fit} \PY{o}{*} \PY{n}{np}\PY{o}{.}\PY{n}{cos}\PY{p}{(}\PY{n}{inc\PYZus{}fit}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Impact parameter b =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{b}\PY{p}{)}
+
+
+
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit Rp/R*        =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{k\PYZus{}fit}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit dt (days)    =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{dt\PYZus{}fit}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit baseline c0  =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{c0\PYZus{}fit}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit a/R*         =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{a\PYZus{}fit}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit Inclination  =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{np}\PY{o}{.}\PY{n}{rad2deg}\PY{p}{(}\PY{n}{inc\PYZus{}fit}\PY{p}{)}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{deg}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n+nb}{print}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Best\PYZhy{}fit limb darkening u1 =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{u1\PYZus{}fit}\PY{p}{,} \PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{ u2 =}\PY{l+s+s2}{\PYZdq{}}\PY{p}{,} \PY{n}{u2\PYZus{}fit}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} Compute best model for plotting}
+\PY{n}{model\PYZus{}best} \PY{o}{=} \PY{n}{model\PYZus{}given\PYZus{}theta}\PY{p}{(}\PY{n}{res}\PY{o}{.}\PY{n}{x}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{} Plot \PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}\PYZhy{}}
+\PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{8}\PY{p}{,}\PY{l+m+mi}{5}\PY{p}{)}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{scatter}\PY{p}{(}\PY{n}{times}\PY{p}{,} \PY{n}{flux}\PY{p}{,} \PY{n}{s}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{,} \PY{n}{alpha}\PY{o}{=}\PY{l+m+mf}{0.6}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{observed}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} binned curve}
+\PY{n}{sorti} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{argsort}\PY{p}{(}\PY{n}{times}\PY{p}{)}
+\PY{n}{t\PYZus{}sorted} \PY{o}{=} \PY{n}{times}\PY{p}{[}\PY{n}{sorti}\PY{p}{]}
+\PY{n}{f\PYZus{}sorted} \PY{o}{=} \PY{n}{flux}\PY{p}{[}\PY{n}{sorti}\PY{p}{]}
+\PY{n}{n\PYZus{}bins} \PY{o}{=} \PY{l+m+mi}{40}
+\PY{n}{bin\PYZus{}edges} \PY{o}{=} \PY{n}{np}\PY{o}{.}\PY{n}{linspace}\PY{p}{(}\PY{n}{t\PYZus{}sorted}\PY{o}{.}\PY{n}{min}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{t\PYZus{}sorted}\PY{o}{.}\PY{n}{max}\PY{p}{(}\PY{p}{)}\PY{p}{,} \PY{n}{n\PYZus{}bins}\PY{o}{+}\PY{l+m+mi}{1}\PY{p}{)}
+\PY{n}{bin\PYZus{}centers} \PY{o}{=} \PY{l+m+mf}{0.5}\PY{o}{*}\PY{p}{(}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{p}{:}\PY{o}{\PYZhy{}}\PY{l+m+mi}{1}\PY{p}{]}\PY{o}{+}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{l+m+mi}{1}\PY{p}{:}\PY{p}{]}\PY{p}{)}
+\PY{n}{bin\PYZus{}means} \PY{o}{=} \PY{p}{[}\PY{n}{f\PYZus{}sorted}\PY{p}{[}\PY{p}{(}\PY{n}{t\PYZus{}sorted}\PY{o}{\PYZgt{}}\PY{o}{=}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{p}{)} \PY{o}{\PYZam{}} \PY{p}{(}\PY{n}{t\PYZus{}sorted}\PY{o}{\PYZlt{}}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{n}{i}\PY{o}{+}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}\PY{p}{]}\PY{o}{.}\PY{n}{mean}\PY{p}{(}\PY{p}{)}
+             \PY{k}{if} \PY{n}{np}\PY{o}{.}\PY{n}{any}\PY{p}{(}\PY{p}{(}\PY{n}{t\PYZus{}sorted}\PY{o}{\PYZgt{}}\PY{o}{=}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{n}{i}\PY{p}{]}\PY{p}{)} \PY{o}{\PYZam{}} \PY{p}{(}\PY{n}{t\PYZus{}sorted}\PY{o}{\PYZlt{}}\PY{n}{bin\PYZus{}edges}\PY{p}{[}\PY{n}{i}\PY{o}{+}\PY{l+m+mi}{1}\PY{p}{]}\PY{p}{)}\PY{p}{)} \PY{k}{else} \PY{n}{np}\PY{o}{.}\PY{n}{nan}
+             \PY{k}{for} \PY{n}{i} \PY{o+ow}{in} \PY{n+nb}{range}\PY{p}{(}\PY{n}{n\PYZus{}bins}\PY{p}{)}\PY{p}{]}
+\PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{bin\PYZus{}centers}\PY{p}{,} \PY{n}{bin\PYZus{}means}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{o}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{C1}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{markersize}\PY{o}{=}\PY{l+m+mi}{6}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{binned}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+\PY{c+c1}{\PYZsh{} model (sorted line)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{plot}\PY{p}{(}\PY{n}{times}\PY{p}{[}\PY{n}{sorti}\PY{p}{]}\PY{p}{,} \PY{n}{model\PYZus{}best}\PY{p}{[}\PY{n}{sorti}\PY{p}{]}\PY{p}{,} \PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{\PYZhy{}}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{lw}\PY{o}{=}\PY{l+m+mi}{2}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{,} \PY{n}{label}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{PyTransit model}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Time (days, relative to t0)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{Normalized flux}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{legend}\PY{p}{(}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{title}\PY{p}{(}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{KELT\PYZhy{}10b — Transit Fit (PyTransit)}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{Verbatim}[commandchars=\\\{\}]
+Initial guess (theta0): [np.float32(0.10948116), 0.0, 0.0, 9.3390373065029,
+MaskedNDArray(1.51065912), 0.1, 0.0]
+Lower bounds (lb): [np.float32(0.09842132), -0.01, -0.05, 1.0,
+MaskedNDArray(1.45052192), 0.0, 0.0]
+Upper bounds (ub): [np.float32(0.12054101), 0.01, 0.05,
+MaskedNDArray(18.67807461), np.float64(1.5707963267948966), 1.0, 1.0]
+Impact parameter b = 0.34616502273148786
+Best-fit Rp/R*        = 0.11711662632092795
+Best-fit dt (days)    = 0.0013913146860072923
+Best-fit baseline c0  = 0.0004916607674646037
+Best-fit a/R*         = 9.010706354683654
+Best-fit Inclination  = 87.7983216886596 deg
+Best-fit limb darkening u1 = 0.2347817211753541  u2 = 0.3520519609087191
+    \end{Verbatim}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_33_1.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+    \begin{tcolorbox}[breakable, size=fbox, boxrule=1pt, pad at break*=1mm,colback=cellbackground, colframe=cellborder]
+\prompt{In}{incolor}{21}{\boxspacing}
+\begin{Verbatim}[commandchars=\\\{\}]
+\PY{n}{residual} \PY{o}{=} \PY{n}{flux} \PY{o}{\PYZhy{}} \PY{n}{model\PYZus{}best}
+
+\PY{n}{plt}\PY{o}{.}\PY{n}{figure}\PY{p}{(}\PY{n}{figsize}\PY{o}{=}\PY{p}{(}\PY{l+m+mi}{8}\PY{p}{,}\PY{l+m+mi}{3}\PY{p}{)}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{scatter}\PY{p}{(}\PY{n}{times}\PY{p}{,} \PY{n}{residual}\PY{p}{,} \PY{n}{s}\PY{o}{=}\PY{l+m+mi}{10}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{axhline}\PY{p}{(}\PY{l+m+mi}{0}\PY{p}{,} \PY{n}{color}\PY{o}{=}\PY{l+s+s1}{\PYZsq{}}\PY{l+s+s1}{red}\PY{l+s+s1}{\PYZsq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{xlabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Time}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{ylabel}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Residuals}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{title}\PY{p}{(}\PY{l+s+s2}{\PYZdq{}}\PY{l+s+s2}{Residuals}\PY{l+s+s2}{\PYZdq{}}\PY{p}{)}
+\PY{n}{plt}\PY{o}{.}\PY{n}{show}\PY{p}{(}\PY{p}{)}
+\end{Verbatim}
+\end{tcolorbox}
+
+    \begin{center}
+    \adjustimage{max size={0.9\linewidth}{0.9\paperheight}}{output_34_0.png}
+    \end{center}
+    { \hspace*{\fill} \\}
+    
+
+    % Add a bibliography block to the postdoc
+    
+    
+    
+\end{document}
